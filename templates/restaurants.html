@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Restaurants</h1>
+        <form class="search-box mt-3" method="get">
+            <input type="text" name="search" class="form-control" value="{{ search }}" placeholder="Search by name or cuisine">
+            <button class="btn btn-gold" type="submit">Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for restaurant in restaurants %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card restaurant-card h-100">
+                    <div class="image-placeholder">{{ restaurant.restaurant_name[:1] }}</div>
+                    <div class="card-body">
+                        <h5>{{ restaurant.restaurant_name }}</h5>
+                        <p>{{ restaurant.cuisine }}</p>
+                        <span class="rating">Rating {{ restaurant.rating }}</span>
+                        <a href="{{ url_for('restaurant_details', id=restaurant.id) }}" class="btn btn-outline-primary w-100 mt-3">View Menu</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12">
+                <div class="empty-state">No restaurants found.</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

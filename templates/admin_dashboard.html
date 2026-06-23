@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <p>Monitor users, restaurants, orders, and revenue.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 mb-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="dashboard-card">
+                    <span>Total Users</span>
+                    <h3>{{ users_count }}</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="dashboard-card">
+                    <span>Total Orders</span>
+                    <h3>{{ orders_count }}</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="dashboard-card">
+                    <span>Restaurants</span>
+                    <h3>{{ restaurants_count }}</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="dashboard-card">
+                    <span>Revenue</span>
+                    <h3>Rs. {{ "%.0f"|format(revenue) }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h3>Recent Orders</h3>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>User</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.name }}</td>
+                            <td>{{ order.order_date }}</td>
+                            <td>{{ order.order_status }}</td>
+                            <td>Rs. {{ "%.2f"|format(order.total_amount) }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center">No orders yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

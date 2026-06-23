@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <p class="tagline">Fast, Fresh, Delivered.</p>
+                <h1>Delicious food delivered to your doorstep.</h1>
+                <p class="hero-text">Browse local restaurants, choose your favorite dishes, and track your order with Dine-Dash.</p>
+                <form class="search-box" action="{{ url_for('restaurants') }}" method="get">
+                    <input type="text" name="search" class="form-control" placeholder="Search restaurants or cuisine">
+                    <button class="btn btn-gold" type="submit">Search</button>
+                </form>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-card">
+                    <h3>Today's Picks</h3>
+                    <p>Fresh meals from top-rated restaurants near you.</p>
+                    <a href="{{ url_for('restaurants') }}" class="btn btn-light">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Featured Restaurants</h2>
+            <a href="{{ url_for('restaurants') }}">View all</a>
+        </div>
+        <div class="row g-4">
+            {% for restaurant in restaurants %}
+            <div class="col-md-4">
+                <div class="card restaurant-card h-100">
+                    <div class="image-placeholder">{{ restaurant.restaurant_name[:1] }}</div>
+                    <div class="card-body">
+                        <h5>{{ restaurant.restaurant_name }}</h5>
+                        <p>{{ restaurant.cuisine }}</p>
+                        <span class="rating">Rating {{ restaurant.rating }}</span>
+                        <a href="{{ url_for('restaurant_details', id=restaurant.id) }}" class="btn btn-outline-primary w-100 mt-3">View Menu</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-ivory">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Popular Dishes</h2>
+        </div>
+        <div class="row g-4">
+            {% for item in popular_items %}
+            <div class="col-md-3 col-sm-6">
+                <div class="dish-card">
+                    <div class="food-placeholder">{{ item.food_name[:1] }}</div>
+                    <h6>{{ item.food_name }}</h6>
+                    <p>Rs. {{ "%.2f"|format(item.price) }}</p>
+                    <a href="{{ url_for('add_to_cart', item_id=item.id) }}" class="btn btn-sm btn-gold w-100">Add to Cart</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="about-box">
+            <h2>About Dine-Dash</h2>
+            <p>Dine-Dash is a simple food delivery web application built with Flask, SQLite, Bootstrap, and Jinja2. It helps customers browse restaurants, order food, and track delivery status.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

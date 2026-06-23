@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Your Cart</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table align-middle cart-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cart in cart_items %}
+                    <tr>
+                        <td>{{ cart.item.food_name }}</td>
+                        <td>Rs. {{ "%.2f"|format(cart.item.price) }}</td>
+                        <td>
+                            <a href="{{ url_for('update_cart', item_id=cart.item.id, action='decrease') }}" class="btn btn-sm btn-outline-secondary">-</a>
+                            <span class="mx-2">{{ cart.quantity }}</span>
+                            <a href="{{ url_for('update_cart', item_id=cart.item.id, action='increase') }}" class="btn btn-sm btn-outline-secondary">+</a>
+                        </td>
+                        <td>Rs. {{ "%.2f"|format(cart.subtotal) }}</td>
+                        <td><a href="{{ url_for('update_cart', item_id=cart.item.id, action='remove') }}" class="btn btn-sm btn-danger">Remove</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="cart-summary">
+            <h3>Total: Rs. {{ "%.2f"|format(total) }}</h3>
+            <a href="{{ url_for('checkout') }}" class="btn btn-gold">Checkout</a>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h4>Your cart is empty.</h4>
+            <a href="{{ url_for('restaurants') }}" class="btn btn-gold mt-2">Browse Restaurants</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

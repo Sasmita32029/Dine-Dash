@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Checkout</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="content-box">
+                    <h3>Delivery Details</h3>
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Delivery Address</label>
+                            <textarea class="form-control" name="address" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Payment Method</label>
+                            <select class="form-select" name="payment_method" required>
+                                <option value="Cash On Delivery">Cash On Delivery</option>
+                                <option value="UPI">UPI</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-gold" type="submit">Place Order</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="content-box">
+                    <h3>Order Summary</h3>
+                    {% for cart in cart_items %}
+                    <div class="summary-row">
+                        <span>{{ cart.item.food_name }} x {{ cart.quantity }}</span>
+                        <strong>Rs. {{ "%.2f"|format(cart.subtotal) }}</strong>
+                    </div>
+                    {% endfor %}
+                    <hr>
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <strong>Rs. {{ "%.2f"|format(total) }}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
